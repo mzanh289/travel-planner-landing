@@ -1,0 +1,9 @@
+# APK binaries are uploaded to GitHub Releases, never committed here
+*.apk
+release/
+
+# Local tooling / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

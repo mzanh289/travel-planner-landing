@@ -1,0 +1,147 @@
+name: Publish Android APK release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag matching the app version (for example v1.0.0)
+        required: true
+        type: string
+      source_ref:
+        description: Branch, tag, or commit to build from the mobile source repository
+        required: true
+        default: main
+        type: string
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    environment:
+      name: android-release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out landing repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out mobile application source
+        uses: actions/checkout@v4
+        with:
+          repository: Nguyenhuynhtu-47/Travel-planner-community
+          ref: ${{ inputs.source_ref || 'main' }}
+          path: app-source
+          token: ${{ secrets.MOBILE_SOURCE_TOKEN || github.token }}
+          persist-credentials: false
+      - name: Validate release tag against app version
+        id: verify
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then tag="$INPUT_TAG"; else tag="$REF_NAME"; fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Tag must follow vMAJOR.MINOR.PATCH (example v1.0.0)." >&2; exit 1; }
+          app_version="$(sed -n 's/^version: *\([0-9][^+ ]*\).*/\1/p' app-source/Travel_Planner/frontend/mobile/pubspec.yaml | head -n 1)"
+          [[ -n "$app_version" ]] || { echo "Could not read app version from mobile pubspec.yaml." >&2; exit 1; }
+          expected="${tag#v}"
+          [[ "$app_version" == "$expected" ]] || { echo "Release tag $tag does not match mobile app version $app_version." >&2; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "app_version=$app_version" >> "$GITHUB_OUTPUT"
+      - name: Install Java and Android build tools
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;35.0.0'
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+          cache-key: flutter-${{ runner.os }}-${{ hashFiles('app-source/Travel_Planner/frontend/mobile/pubspec.lock') }}
+      - name: Configure production signing
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          [[ -n "$KEYSTORE_B64" ]] || { echo "Configure ANDROID_KEYSTORE_BASE64 and the Android signing secrets before publishing." >&2; exit 1; }
+          keyfile="$RUNNER_TEMP/travel-planner-release.jks"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keyfile"
+          [[ -s "$keyfile" ]] || { echo "Decoded Android keystore is empty." >&2; exit 1; }
+          echo "ANDROID_KEYSTORE_PATH=$keyfile" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        working-directory: app-source/Travel_Planner/frontend/mobile
+        env:
+          TP_REQUIRE_RELEASE_SIGNING: 'true'
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          flutter pub get
+          flutter build apk --release
+      - name: Validate APK and inspect metadata
+        id: apk
+        shell: bash
+        env:
+          TAG: ${{ steps.verify.outputs.tag }}
+          APP_VERSION: ${{ steps.verify.outputs.app_version }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          apk="app-source/Travel_Planner/frontend/mobile/build/app/outputs/flutter-apk/app-release.apk"
+          [[ -f "$apk" && -s "$apk" ]] || { echo "Release APK is missing or empty: $apk" >&2; exit 1; }
+          aapt_path="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          [[ -x "$aapt_path" ]] || { echo "Android aapt is unavailable; cannot verify APK package metadata." >&2; exit 1; }
+          apksigner_path="${aapt_path%/*}/apksigner"
+          [[ -x "$apksigner_path" ]] || { echo "Android apksigner is unavailable; refusing to publish an unverifiable APK." >&2; exit 1; }
+          metadata="$("$aapt_path" dump badging "$apk")"
+          version="$(printf '%s\n' "$metadata" | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p" | head -n 1)"
+          package="$(printf '%s\n' "$metadata" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n 1)"
+          [[ "$version" == "$APP_VERSION" ]] || { echo "APK versionName $version does not match pubspec $APP_VERSION." >&2; exit 1; }
+          [[ -n "$package" ]] || { echo "Could not read APK package name." >&2; exit 1; }
+          "$apksigner_path" verify "$apk"
+          apk_certs="$("$apksigner_path" verify --print-certs "$apk" | sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest: *//p' | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          key_cert="$(keytool -exportcert -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" | sha256sum | awk '{print toupper($1)}')"
+          [[ -n "$apk_cert" && "$apk_cert" == "$key_cert" ]] || { echo "APK signing certificate does not match the configured production keystore." >&2; exit 1; }
+          mkdir -p release
+          asset="release/travel-planner-${TAG}.apk"
+          cp "$apk" "$asset"
+          [[ -s "$asset" ]] || { echo "Copied APK is empty." >&2; exit 1; }
+          echo "asset=$asset" >> "$GITHUB_OUTPUT"
+          echo "APK validated: package=$package version=$version size=$(stat -c%s "$asset") bytes"
+      - name: Create GitHub Release and upload APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.verify.outputs.tag }}
+          name: Travel Planner ${{ steps.verify.outputs.tag }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: ${{ steps.apk.outputs.asset }}
+          body: |
+            Signed Android APK distribution for Travel Planner.
+
+            - Version: `${{ steps.verify.outputs.app_version }}`
+            - Package: verified from the APK during the build
+            - Install: download the APK on Android and approve installation if prompted.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Remove temporary signing key
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/travel-planner-release.jks"
