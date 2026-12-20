@@ -6,19 +6,21 @@ An independent, static product site for the Travel Planner Android app. It uses 
 
 The visual identity follows the supplied `DESIGN.md` (Rausch coral, ink, neutral surfaces, and the documented Cereal/Circular-first font stack). The hero photograph is sourced from Unsplash (`photo-150053d7b586d89ba3ee`) and stored locally as `assets/images/travel-hero.jpg`; the illustration in the preview is explicitly labeled as conceptual, not a genuine app screenshot.
 
-The mobile project and its `DESIGN.md` were inspected before implementation. The page follows its white canvas, Rausch coral (`#ff385c`) primary accent and active coral (`#e00b41`), ink (`#222222`), body (`#3f3f3f`), muted text (`#6a6a6a`), hairlines (`#dddddd` / `#ebebeb`), and soft neutral (`#f7f7f7`) surfaces. Rounded controls use 8px, cards 14px, and a 4px-based spacing scale with 64px section rhythm. Airbnb Cereal/Circular font files were not supplied, so the page uses the documented Circular / platform sans-serif fallback stack. No external font download is required.
+The mobile project and its `DESIGN.md` were inspected before implementation. The page follows its white canvas, Rausch coral (`#ff385c`) primary accent and active coral (`#e00b41`), ink (`#222222`), muted text, and soft neutral (`#f7f7f7`) surfaces. Controls use 9px and cards 18px corner radii, with a consistent 4px-based spacing scale, 104px desktop section rhythm, and 64px mobile rhythm. Airbnb Cereal/Circular font files were not supplied; Manrope and DM Sans are loaded as web-font fallbacks, followed by local platform sans-serif options.
 
 Verified product capabilities presented here include itinerary creation and editing, day/activity planning, itinerary map views, discovery of community itineraries, saving itineraries, public profiles/following, and sharing. No unsupported budget feature or Android version requirement is claimed.
 
-The mobile project had an app icon but no usable app screenshot: the only screenshot-like file found was an empty 0-byte PNG. The site uses the actual app icon and a custom vector route illustration; the preview explicitly says it is an illustration rather than an in-app screenshot. Android compatibility metadata is not asserted.
+The site uses the actual app icon, travel photography, and original route artwork. The App Preview section contains clearly identified illustrative HTML/CSS app mockups, not screenshots from the mobile app. The APK metadata shows `versionName 1.0.0`, `minSdk 24`, and `targetSdk 36`; verify compatibility on intended devices before making broader support claims.
 
 ## Repository structure
 
 ```text
 travel-planner-landing/
 ├── assets/
+│   ├── downloads/travel-planner.apk
 │   ├── icons/travel-planner-app-icon.png
 │   ├── images/travel-route.svg
+│   ├── images/travel-hero.jpg
 │   └── screenshots/.gitkeep
 ├── css/style.css
 ├── js/main.js
@@ -30,7 +32,7 @@ travel-planner-landing/
 └── .gitignore
 ```
 
-`DESIGN.md` is kept as the supplied design reference. APK files are excluded by `.gitignore`.
+`DESIGN.md` is kept as the supplied design reference. The owner-provided APK is the single exception to the repository's APK ignore rule and is staged with the static site.
 
 ## Local preview
 
@@ -40,7 +42,7 @@ Open `index.html` directly, or run a simple static server from the repository ro
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/`. The release card calls the public GitHub Releases API; with no published release yet, it shows a clear fallback to the releases page.
+Then visit `http://localhost:8000/`. The direct APK button uses the local file under `assets/downloads/`; the page does not call the GitHub Releases API to start a download.
 
 ## GitHub repository and Pages setup
 
@@ -49,13 +51,13 @@ Then visit `http://localhost:8000/`. The release card calls the public GitHub Re
 3. The included `deploy.yml` stages only `index.html`, `assets/`, `css/`, and `js/` on pushes to `main`, and supports manual runs. It uses official `configure-pages`, `upload-pages-artifact`, and `deploy-pages` actions, with the required Pages and OIDC permissions.
 4. The expected public URL is `https://mzanh289.github.io/travel-planner-landing/`. All site asset references are relative, so they resolve under this project subpath.
 
-## GitHub Releases and APK download
+## APK download and GitHub Releases
 
-The release card requests `https://api.github.com/repos/mzanh289/travel-planner-landing/releases/latest`, selects the first `.apk` asset, and displays its release tag, publication date, and byte-derived size. The release name and selected APK filename are included in the accessible status text. Its primary button points directly to the asset's `browser_download_url`. No version, APK filename, compatibility claim, or Google Drive URL is hardcoded. If the API is unavailable, no release exists, or the release lacks an APK, the card explains the issue and links to the full releases list. The separate history links open the full releases list.
+The navigation, hero, and download-card CTAs link directly to `assets/downloads/travel-planner.apk` and request the filename `Travel-Planner-1.0.0.apk`. The owner-provided binary is 64,692,609 bytes (61.7 MiB), SHA-256 `B00ECFA368A94A8ADC714E354F1453026B54C00737AE1C7F5484EA3B0DD1AF3B`. The Pages workflow copies the complete `assets/` directory, including `assets/downloads/`, to its deployment artifact. GitHub Releases remains available through a separate history link; the APK download does not depend on the Releases API.
 
-### APK inspected before implementation
+### APK metadata inspected locally
 
-The source workspace contains `Travel_Planner/frontend/mobile/build/app/outputs/apk/debug/app-debug.apk` and an equivalent `flutter-apk/app-debug.apk`; both were 91,613,674 bytes (about 87.4 MiB). The Flutter project declares version `1.0.0+1`; Android Gradle source declares application ID `com.example.mobile`. The APK binary's embedded version/package metadata could not be independently extracted because `aapt` / `apkanalyzer` was not available locally. These are debug-build artifacts and are **not copied into this repository or published**. The release workflow below builds a fresh signed release APK from the mobile source instead of using the debug binary.
+The supplied APK reports package `com.example.mobile`, version name `1.0.0`, version code `1`, minimum Android SDK `24`, and target SDK `36`. The landing site does not claim broader compatibility than those inspected metadata allow. The APK was copied byte-for-byte into the download asset; no build or signing operation was performed here.
 
 ### Release workflow and required setup
 
@@ -87,17 +89,16 @@ Or run the workflow manually with the same tag and a reviewed mobile commit SHA.
 
 ## Configuration and troubleshooting
 
-- **No latest release:** publish one with an APK asset; until then, the card points to GitHub's releases page. A public API 404 was observed before the first release was created.
-- **Release has no APK:** attach/build a `.apk` asset; the dynamic page intentionally will not guess another asset.
+- **APK link or filename looks wrong:** confirm `assets/downloads/travel-planner.apk` is included in the deployed `assets/` directory and that the same-origin link retains its `download="Travel-Planner-1.0.0.apk"` attribute.
+- **GitHub Releases history link:** the secondary link opens the repository's release history; it is not required for direct APK downloads.
 - **Source checkout fails:** confirm that the upstream mobile source repository is accessible, set `MOBILE_SOURCE_TOKEN` to a read-only token if it is private, and confirm the selected full SHA exists in that repository.
 - **Signing configuration fails:** configure all four `ANDROID_*` secrets on the `android-release` environment. The workflow intentionally does not publish an unsigned/debug-signed release.
 - **Tag mismatch:** tag `v1.2.3` is expected to correspond to the mobile source's `version: 1.2.3+...` and APK `versionName` `1.2.3`.
 - **Pages does not deploy:** confirm Pages source is set to GitHub Actions and inspect the `deploy.yml` run's permissions/environment.
-- **API fallback appears:** check network access to `api.github.com`, repository visibility, rate limit, and whether a published release contains an APK.
 - **No Android compatibility displayed:** it remains unverified in the supplied project; add only after verifying the release APK's min SDK and target devices.
 
 ## Already implemented vs. manual configuration
 
-**Implemented:** responsive static page, mobile navigation, relative asset paths, API-driven latest-release card and graceful fallback, Pages deployment workflow, and signed APK build/release workflow.
+**Implemented:** responsive static page, mobile navigation, responsive 12-column layout, keyboard-operable tabbed illustrative preview, reduced-motion-aware scroll reveals, direct local APK download, Pages deployment workflow, and optional signed APK release workflow.
 
 **Still required in GitHub:** enable Pages with GitHub Actions; create and protect the `android-release` environment; add its signing secrets (and the optional private-source token if needed); set `MOBILE_SOURCE_REF` to a reviewed commit SHA for tag-triggered releases; then run the first release. No remote push or release was performed here.

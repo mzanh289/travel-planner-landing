@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Discover, shape and share travel itineraries with Travel Planner — a community for people who love planning the journey.">
+  <meta name="description" content="Discover, shape and share travel itineraries with Travel Planner — the journey is yours to make.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Travel Planner — the journey is yours to make">
   <meta property="og:description" content="Discover a trip worth taking, shape the days around you, and share it with the travel community.">
@@ -12,9 +12,11 @@
   <meta property="og:url" content="https://mzanh289.github.io/travel-planner-landing/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Travel Planner — the journey is yours to make">
-  <meta name="twitter:description" content="Discover, shape and share travel itineraries with Travel Planner.">
+  <meta name="twitter:description" content="Discover a trip worth taking, shape the days around you, and share it with the travel community.">
   <meta name="twitter:image" content="https://mzanh289.github.io/travel-planner-landing/assets/images/travel-hero.jpg">
   <link rel="icon" type="image/png" href="assets/icons/travel-planner-app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <title>Travel Planner — the journey is yours to make</title>
   <script src="js/main.js" defer></script>
@@ -22,125 +24,186 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="nav-shell container">
+    <div class="container nav-shell">
       <a class="brand" href="#home" aria-label="Travel Planner home">
-        <img src="assets/icons/travel-planner-app-icon.png" width="42" height="42" alt="">
+        <img src="assets/icons/travel-planner-app-icon.png" width="40" height="40" alt="">
         <span>Travel<span class="brand-dot">.</span>Planner</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
       <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#features">Features</a>
         <a href="#how-it-works">How it works</a>
         <a href="#app-preview">The app</a>
-        <a class="nav-download" href="assets/downloads/travel-planner.apk" download="Travel-Planner-1.0.0.apk">Download app <span aria-hidden="true">↗</span></a>
+        <a class="nav-download" href="assets/downloads/travel-planner.apk" download="Travel-Planner-1.0.0.apk">Download APK <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE TRIP IS YOURS TO MAKE</p>
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> THE TRIP IS YOURS TO MAKE</p>
           <h1 id="hero-title">Go somewhere.<br><em>Make it yours.</em></h1>
           <p class="hero-lede">Find an itinerary that sparks something. Make it fit your days, your places, your kind of trip — then pass the inspiration along.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="assets/downloads/travel-planner.apk" download="Travel-Planner-1.0.0.apk">Get Travel Planner <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="#features">See what you can do <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="assets/downloads/travel-planner.apk" download="Travel-Planner-1.0.0.apk">Download APK <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
+            <a class="button button-quiet" href="#how-it-works">See how it works <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <div class="hero-proof"><span class="proof-symbol" aria-hidden="true">✳</span><span>Plan together. Travel your own way.</span></div>
+          <p class="hero-note"><span class="hero-note-rule" aria-hidden="true"></span>Plan together. Travel your own way.</p>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/images/travel-hero.jpg" alt="An open travel landscape at golden hour, inviting the next trip" width="1800" height="1200" fetchpriority="high" decoding="async">
-          <div class="photo-wash" aria-hidden="true"></div>
-          <figcaption class="photo-caption"><span class="photo-kicker">OUT THERE, ON YOUR TERMS</span><span class="photo-caption-line"></span><span class="photo-place">Let the plan<br>leave room to wander.</span></figcaption>
-          <div class="photo-pin pin-a" aria-hidden="true"><span></span></div>
-          <div class="photo-pin pin-b" aria-hidden="true"><span></span></div>
-          <div class="photo-route" aria-hidden="true"></div>
-          <div class="hero-note-card"><span class="hero-note-icon" aria-hidden="true">↗</span><span><b>One saved idea</b><small>A hundred ways to go</small></span></div>
-          <span class="photo-index" aria-hidden="true">01 <i>/</i> 04</span>
-        </figure>
+
+        <div class="hero-visual" data-reveal style="--reveal-delay: 100ms">
+          <div class="hero-trip-card">
+            <div class="hero-trip-top"><span class="small-label">A SAMPLE ITINERARY</span><span class="preview-tag"><span></span> Your next idea</span></div>
+            <div class="hero-trip-content">
+              <div class="hero-trip-copy">
+                <p class="trip-location">JAPAN · 4 DAYS</p>
+                <h2>A little time<br>to wander.</h2>
+                <p>Places, small discoveries, and room to make the route your own.</p>
+                <div class="trip-meta"><span class="meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 2v4m8-4v4M4 10h16M5 4h14a1 1 0 0 1 1 1v14H4V5a1 1 0 0 1 1-1Z"/></svg></span><span>Day-by-day plans</span></div>
+              </div>
+              <div class="hero-map" aria-label="Illustrative travel route map">
+                <img src="assets/images/travel-route.svg" alt="" width="760" height="540">
+                <span class="map-pin map-pin-one" aria-hidden="true"></span>
+                <span class="map-pin map-pin-two" aria-hidden="true"></span>
+                <span class="map-pin map-pin-three" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="hero-trip-footer"><span><b>01</b> Discover</span><span class="footer-route" aria-hidden="true"></span><span>Shape <b>·</b> Share</span></div>
+          </div>
+          <p class="visual-caption">An illustrative look at planning with Travel Planner.</p>
+        </div>
       </div>
-      <div class="container hero-bottom"><span>DISCOVER <i>·</i> SHAPE <i>·</i> SHARE</span><a href="#about">Meet the travel community <span aria-hidden="true">↓</span></a></div>
+      <div class="container hero-bottom" data-reveal><span>DISCOVER <i>·</i> SHAPE <i>·</i> SHARE</span><a href="#about">Meet the travel community <span aria-hidden="true">↓</span></a></div>
     </section>
 
     <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="container about-layout">
-        <p class="section-kicker">A LITTLE MORE THAN A CHECKLIST</p>
-        <div class="about-content"><h2 id="about-title">The best plans have<br><em>your fingerprints on them.</em></h2><p class="body-copy">Travel Planner is a community for discovering, saving, shaping and sharing travel itineraries. Start with somebody else’s inspiration, then make the days and stops your own.</p></div>
+      <div class="container about-grid">
+        <p class="section-kicker" data-reveal>A LITTLE MORE THAN A CHECKLIST</p>
+        <div class="about-content" data-reveal style="--reveal-delay: 90ms"><h2 id="about-title">The best plans have<br><em>your fingerprints on them.</em></h2><p class="body-copy">Travel Planner is a community for discovering, saving, shaping and sharing travel itineraries. Start with somebody else’s inspiration, then make the days and stops your own.</p></div>
       </div>
-      <div class="container about-ribbon" aria-label="Travel Planner in three words"><span>Find your spark</span><span class="ribbon-mark" aria-hidden="true">✳</span><span>Shape your trip</span><span class="ribbon-mark" aria-hidden="true">↗</span><span>Share the feeling</span></div>
+      <div class="container about-ribbon" data-reveal aria-label="Travel Planner in three steps"><span>Discover an idea</span><span class="ribbon-divider" aria-hidden="true"></span><span>Shape the days</span><span class="ribbon-divider" aria-hidden="true"></span><span>Share the journey</span></div>
     </section>
 
     <section class="features section" id="features" aria-labelledby="features-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-heading" data-reveal>
           <div><p class="section-kicker">ALL THE PIECES, IN ONE PLACE</p><h2 id="features-title">Make a plan.<br><em>Keep it personal.</em></h2></div>
-          <p class="head-aside">Start with a place, a saved itinerary, or a daydream. Travel Planner gives the idea somewhere to go.</p>
+          <p class="section-aside">Start with a place, a saved itinerary, or a daydream. Travel Planner gives the idea somewhere to go.</p>
         </div>
         <div class="feature-grid">
-          <article class="feature-card feature-main">
-            <div class="feature-art itinerary-art" aria-hidden="true"><div class="art-sun"></div><div class="art-path"><span></span><span></span><span></span></div><div class="art-hill hill-one"></div><div class="art-hill hill-two"></div><div class="art-stamp">YOUR<br>OWN<br>ROUTE</div></div>
-            <div class="feature-copy"><span class="feature-index">01</span><h3>Build a trip around your days</h3><p>Create and edit an itinerary, then organize activities and places day by day.</p></div>
+          <article class="feature-card feature-build" data-reveal>
+            <div class="feature-card-copy"><span class="feature-index">01</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h3m-3 3h7"/></svg></span><h3>Build a trip around your days</h3><p>Create and edit an itinerary, then organize activities and places day by day.</p></div>
+            <div class="schedule-preview" aria-label="Illustrative day-by-day itinerary preview">
+              <div class="schedule-top"><span>YOUR DAYS</span><span>3 PLACES</span></div>
+              <div class="schedule-row"><b>01</b><span><i></i> Arrive &amp; explore</span><small>DAY ONE</small></div>
+              <div class="schedule-row"><b>02</b><span><i></i> Find a new favourite</span><small>DAY TWO</small></div>
+              <div class="schedule-row"><b>03</b><span><i></i> Leave room to wander</span><small>DAY THREE</small></div>
+            </div>
           </article>
-          <article class="feature-card feature-community">
-            <div class="community-art" aria-hidden="true"><div class="community-orbit orbit-one"></div><div class="community-orbit orbit-two"></div><span class="orbit-star">✳</span><span class="orbit-point point-one"></span><span class="orbit-point point-two"></span><span class="orbit-point point-three"></span><span class="orbit-word">out<br>there</span></div>
-            <div class="feature-copy"><span class="feature-index">02</span><h3>Find ideas from real travellers</h3><p>Explore public community itineraries and follow the people behind them.</p></div>
+          <article class="feature-card feature-map" data-reveal style="--reveal-delay: 80ms">
+            <div class="feature-card-copy"><span class="feature-index">04</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18-6 3V6l6-3m0 15 6 3m-6-18 6 3m0 15 6-3V3l-6 3m0 12V6M9 3v15"/></svg></span><h3>See how the places connect</h3><p>View itinerary stops and discover places through the app’s map views.</p></div>
+            <div class="feature-map-preview"><img src="assets/images/travel-route.svg" alt="Illustrative route map with connected stops" width="760" height="540" loading="lazy"><span class="feature-map-pin feature-map-pin-a" aria-hidden="true"></span><span class="feature-map-pin feature-map-pin-b" aria-hidden="true"></span></div>
           </article>
-          <article class="feature-card feature-save">
-            <div class="save-art" aria-hidden="true"><span class="save-heart">♡</span><span class="save-spark">✳</span><span class="save-line"></span><span class="save-word">keep<br>this one</span></div>
-            <div class="feature-copy"><span class="feature-index">03</span><h3>Save the ones you love</h3><p>Keep interesting itineraries close, ready to revisit and personalize later.</p></div>
+          <article class="feature-card feature-small" data-reveal>
+            <span class="feature-index">02</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Find ideas from real travellers</h3><p>Explore public community itineraries and follow the people behind them.</p>
           </article>
-          <article class="feature-card feature-map">
-            <div class="map-art" aria-hidden="true"><img src="assets/images/travel-route.svg" alt="" loading="lazy" width="760" height="540"><span class="map-point map-point-one"></span><span class="map-point map-point-two"></span><span class="map-label">A PLACE<br>TO BEGIN</span></div>
-            <div class="feature-copy"><span class="feature-index">04</span><h3>See how the places connect</h3><p>View itinerary stops and discover places through the app’s map views.</p></div>
+          <article class="feature-card feature-small" data-reveal style="--reveal-delay: 80ms">
+            <span class="feature-index">03</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><h3>Save the ones you love</h3><p>Keep interesting itineraries close, ready to revisit and personalize later.</p>
           </article>
-          <article class="feature-card feature-share">
-            <div class="share-art" aria-hidden="true"><span class="share-arrow">↗</span><span class="share-circle"></span><span class="share-copy">good trips<br>get around</span></div>
-            <div class="feature-copy"><span class="feature-index">05</span><h3>Share a plan worth passing on</h3><p>Let the community discover what you’ve put together and make it their own.</p></div>
+          <article class="feature-card feature-small" data-reveal style="--reveal-delay: 160ms">
+            <span class="feature-index">05</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg></span><h3>Share a plan worth passing on</h3><p>Let the community discover what you’ve put together and make it their own.</p>
           </article>
         </div>
       </div>
     </section>
 
     <section class="journey section" id="how-it-works" aria-labelledby="journey-title">
-      <div class="container journey-intro"><p class="section-kicker">FROM FIRST THOUGHT TO FAVOURITE STORY</p><h2 id="journey-title">A good trip starts<br>with <em>one small idea.</em></h2><p class="journey-deck">Four simple moves. A trip that feels like you.</p></div>
-      <ol class="journey-steps container">
-        <li><span class="step-number">01</span><span class="step-glyph" aria-hidden="true">⌕</span><h3>Find a spark</h3><p>Browse the itineraries the community has shared.</p></li>
-        <li><span class="step-number">02</span><span class="step-glyph" aria-hidden="true">✳</span><h3>Choose your start</h3><p>Save an idea or begin a brand-new itinerary.</p></li>
-        <li><span class="step-number">03</span><span class="step-glyph" aria-hidden="true">↗</span><h3>Make the days yours</h3><p>Add and arrange places and activities along the way.</p></li>
-        <li><span class="step-number">04</span><span class="step-glyph" aria-hidden="true">♡</span><h3>Pass it on</h3><p>Share your itinerary with travellers looking for ideas.</p></li>
-      </ol>
+      <div class="container">
+        <div class="section-heading journey-heading" data-reveal><div><p class="section-kicker">FROM FIRST THOUGHT TO FAVOURITE STORY</p><h2 id="journey-title">A good trip starts<br>with <em>one small idea.</em></h2></div><p class="section-aside">Four simple moves. A trip that feels like you.</p></div>
+        <ol class="steps-timeline">
+          <li data-reveal><span class="step-number">01</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4m-8-5h6m-3-3v6"/></svg></span><h3>Find a spark</h3><p>Browse the itineraries the community has shared.</p></li>
+          <li data-reveal style="--reveal-delay: 70ms"><span class="step-number">02</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Choose your start</h3><p>Save an idea or begin a brand-new itinerary.</p></li>
+          <li data-reveal style="--reveal-delay: 140ms"><span class="step-number">03</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16m-3-10 3 3-3 3"/></svg></span><h3>Make the days yours</h3><p>Add and arrange places and activities along the way.</p></li>
+          <li data-reveal style="--reveal-delay: 210ms"><span class="step-number">04</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg></span><h3>Pass it on</h3><p>Share your itinerary with travellers looking for ideas.</p></li>
+        </ol>
+      </div>
     </section>
 
     <section class="showcase section" id="app-preview" aria-labelledby="showcase-title">
-      <div class="container showcase-head"><div><p class="section-kicker">A CLOSER LOOK</p><h2 id="showcase-title">The trip, taking shape.</h2></div><p class="head-aside">The actual app screens tell the story best: discover a route, open the details, and shape your days.</p></div>
-      <div class="container screenshot-gallery" id="screenshot-gallery">
-        <div class="screenshot-placeholder"><img src="assets/images/travel-route.svg" alt="Conceptual route illustration, not an app screenshot" loading="lazy" width="760" height="540"><p>Concept illustration<br><span>Real app screenshots are not available in the supplied project.</span></p></div>
+      <div class="container">
+        <div class="section-heading showcase-heading" data-reveal><div><p class="section-kicker">A CLOSER LOOK</p><h2 id="showcase-title">The trip, taking shape.</h2></div><p class="section-aside">Explore a sample of the places, plans, and stories you can create.</p></div>
+        <div class="preview-shell" data-reveal>
+          <div class="preview-tabs" role="tablist" aria-label="Travel Planner app preview">
+            <button class="preview-tab is-active" id="tab-discover" type="button" role="tab" aria-selected="true" aria-controls="panel-discover" tabindex="0"><span>01</span> Discover</button>
+            <button class="preview-tab" id="tab-plan" type="button" role="tab" aria-selected="false" aria-controls="panel-plan" tabindex="-1"><span>02</span> Plan your days</button>
+            <button class="preview-tab" id="tab-share" type="button" role="tab" aria-selected="false" aria-controls="panel-share" tabindex="-1"><span>03</span> Share a trip</button>
+          </div>
+          <div class="preview-panels">
+            <section class="preview-panel is-active" id="panel-discover" role="tabpanel" aria-labelledby="tab-discover" tabindex="0">
+              <div class="device-frame"><div class="device-screen">
+                <div class="device-status"><span>9:41</span><span class="device-status-icons" aria-hidden="true">●  ▮ ▰</span></div>
+                <div class="mock-app-head"><span class="mock-app-brand">Travel Planner</span><span class="mock-avatar" aria-hidden="true">T</span></div>
+                <p class="mock-greeting">Find a place<br>that feels like <em>you.</em></p>
+                <div class="mock-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Where do you want to go?</span></div>
+                <div class="discover-card"><img src="assets/images/travel-hero.jpg" alt="Illustrative travel scene" width="1800" height="1200" loading="lazy"><span class="discover-card-tag">COMMUNITY ITINERARY</span><div><b>A slower way through Kyoto</b><small>Places to save for later</small></div></div>
+                <div class="mock-app-foot"><span>Discover</span><span>Saved</span><span>My trips</span></div>
+              </div></div>
+              <div class="preview-explainer"><span class="section-kicker">01 / FIND YOUR SPARK</span><h3>Good ideas travel.</h3><p>Browse public itineraries, see what other travellers have planned, and follow the people whose journeys inspire you.</p><span class="preview-disclaimer">Illustrative UI preview · sample content</span></div>
+            </section>
+            <section class="preview-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" tabindex="0" hidden>
+              <div class="device-frame"><div class="device-screen">
+                <div class="device-status"><span>9:41</span><span class="device-status-icons" aria-hidden="true">●  ▮ ▰</span></div>
+                <div class="mock-app-head"><span class="mock-back" aria-hidden="true">‹</span><span class="mock-screen-title">Your itinerary</span><span class="mock-more" aria-hidden="true">···</span></div>
+                <p class="mock-trip-title">A few days<br>in Kyoto</p>
+                <div class="day-switch"><span class="day-switch-active">DAY 01</span><span>DAY 02</span><span>MAP</span></div>
+                <div class="mock-day-row"><span class="time-dot dot-coral"></span><div><small>MORNING</small><b>Start at the market</b></div><span class="mock-pin">⌖</span></div>
+                <div class="mock-day-row"><span class="time-dot dot-gold"></span><div><small>AFTERNOON</small><b>Walk the old lanes</b></div><span class="mock-pin">⌖</span></div>
+                <div class="mock-map"><img src="assets/images/travel-route.svg" alt="Illustrative map route with location pins" width="760" height="540" loading="lazy"><span class="mock-map-pin"></span></div>
+                <div class="mock-app-foot"><span>Places</span><span class="mock-foot-current">Itinerary</span><span>Map</span></div>
+              </div></div>
+              <div class="preview-explainer"><span class="section-kicker">02 / MAKE THE DAYS YOURS</span><h3>Every stop has its place.</h3><p>Arrange places and activities by day, then see how your route comes together on the map.</p><span class="preview-disclaimer">Illustrative UI preview · sample content</span></div>
+            </section>
+            <section class="preview-panel" id="panel-share" role="tabpanel" aria-labelledby="tab-share" tabindex="0" hidden>
+              <div class="device-frame"><div class="device-screen">
+                <div class="device-status"><span>9:41</span><span class="device-status-icons" aria-hidden="true">●  ▮ ▰</span></div>
+                <div class="mock-app-head"><span class="mock-back" aria-hidden="true">‹</span><span class="mock-screen-title">Trip details</span><span class="mock-more" aria-hidden="true">···</span></div>
+                <div class="share-trip-image"><img src="assets/images/travel-hero.jpg" alt="Illustrative cover for a sample trip" width="1800" height="1200" loading="lazy"><span>YOUR JOURNEY</span></div>
+                <p class="share-trip-title">A slower way<br>through Kyoto</p>
+                <div class="share-trip-stats"><span>ITINERARY</span><span>PLACES TO DISCOVER</span></div>
+                <p class="share-trip-copy">A plan shaped by you, ready to pass along.</p>
+                <div class="share-trip-button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>Share itinerary</div>
+                <div class="mock-app-foot"><span>Places</span><span>Itinerary</span><span class="mock-foot-current">Share</span></div>
+              </div></div>
+              <div class="preview-explainer"><span class="section-kicker">03 / PASS IT ON</span><h3>Make inspiration communal.</h3><p>Share an itinerary with the community so another traveller can discover it and make it their own.</p><span class="preview-disclaimer">Illustrative UI preview · sample content</span></div>
+            </section>
+          </div>
+        </div>
       </div>
-      <div class="container showcase-note"><span class="showcase-note-icon" aria-hidden="true">✳</span><p>Travel Planner is made for the whole trip — from the first “what if?” to the last place you want to remember.</p><a href="#download">Take it with you <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="download section" id="download" aria-labelledby="download-title">
-      <div class="container download-shell">
-        <div class="download-copy"><p class="section-kicker">YOUR NEXT TRIP IS WAITING</p><h2 id="download-title">Let’s get<br><em>going.</em></h2><p>Bring the ideas, the saved itineraries, and the plans you’re making to Travel Planner on Android.</p><div class="download-signoff"><span class="download-signoff-dot"></span><span>Built for travellers who like to make a plan — and make it theirs.</span></div></div>
-        <div class="release-card" aria-labelledby="release-heading">
-          <div class="release-head"><div class="release-mark" aria-hidden="true">↓</div><div><p class="release-kicker">ANDROID APP</p><h3 id="release-heading">Travel Planner</h3></div><span class="release-live is-ready" aria-label="APK available for download"></span></div>
-          <p class="release-intro">A little inspiration. A plan that fits. A story to share.</p>
-          <div class="release-data"><div><span>VERSION</span><strong>1.0.0</strong></div><div><span>HOSTED</span><strong>On this site</strong></div><div><span>APK SIZE</span><strong>61.7 MiB</strong></div></div>
-          <a class="button button-primary download-button" id="download-apk" href="assets/downloads/travel-planner.apk" download="Travel-Planner-1.0.0.apk" aria-describedby="release-status">Download Android APK <span aria-hidden="true">↓</span></a>
-          <p class="release-status" id="release-status" role="status" aria-live="polite">Direct download · Travel-Planner-1.0.0.apk</p>
-          <div class="install-guide"><span class="install-number">01</span><p><strong>Install in a moment</strong><br>Download the APK, open it on Android, then allow installation if your device asks. Compatibility requirements will appear here once verified.</p></div>
-          <div class="release-footer"><span>APK hosted directly on this site</span><a href="https://github.com/mzanh289/travel-planner-landing/releases" target="_blank" rel="noopener noreferrer">See GitHub releases ↗</a></div>
+      <div class="container download-layout">
+        <div class="download-copy" data-reveal><p class="section-kicker">YOUR NEXT TRIP IS WAITING</p><h2 id="download-title">Let’s get<br><em>going.</em></h2><p>Bring the ideas, the saved itineraries, and the plans you’re making to Travel Planner on Android.</p></div>
+        <div class="download-card" data-reveal style="--reveal-delay: 100ms">
+          <div class="download-card-top"><div class="download-brand-icon"><img src="assets/icons/travel-planner-app-icon.png" width="48" height="48" alt=""></div><div><span class="section-kicker">ANDROID APP</span><h3>Travel Planner</h3></div><span class="download-ready"><i></i> READY</span></div>
+          <p class="download-card-copy">A little inspiration. A plan that fits. A story to share.</p>
+          <div class="download-pills" aria-label="APK details"><span>Version <b>1.0.0</b></span><span><b>61.7 MiB</b></span><span><i></i> Direct APK</span></div>
+          <a class="button button-primary download-button" href="assets/downloads/travel-planner.apk" download="Travel-Planner-1.0.0.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>Download APK <span class="download-file">Travel-Planner-1.0.0.apk</span></a>
+          <a class="release-link" href="https://github.com/mzanh289/travel-planner-landing/releases" target="_blank" rel="noopener noreferrer">See GitHub Releases <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="install-guide"><p class="install-title">Install it in three steps</p><ol><li><span>01</span><p><b>Download</b><br>Save the APK to your Android device.</p></li><li><span>02</span><p><b>Open the file</b><br>Tap it from your downloads.</p></li><li><span>03</span><p><b>Review the prompt</b><br>Allow this install in Android settings if asked.</p></li></ol></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main"><a class="brand" href="#home"><img src="assets/icons/travel-planner-app-icon.png" width="38" height="38" alt=""><span>Travel<span class="brand-dot">.</span>Planner</span></a><p>Find a spark. Make a plan. Share the journey.</p><a class="footer-github" href="https://github.com/mzanh289/travel-planner-landing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Travel Planner</span><nav aria-label="Footer navigation"><a href="#about">About</a><a href="#features">Features</a><a href="#download">Download</a></nav><a class="back-top" href="#home">Back to top ↑</a></div>
+    <div class="container footer-top"><a class="brand" href="#home" aria-label="Travel Planner home"><img src="assets/icons/travel-planner-app-icon.png" width="40" height="40" alt=""><span>Travel<span class="brand-dot">.</span>Planner</span></a><p>Find a spark. Make a plan. Share the journey.</p><nav aria-label="Footer links"><a href="#about">About</a><a href="#features">Features</a><a href="#download">Download</a><a href="https://github.com/mzanh289/travel-planner-landing" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a></nav></div>
+    <div class="container footer-bottom"><span>© <span id="year">2026</span> Travel Planner</span><a class="back-top" href="#home">Back to top ↑</a></div>
   </footer>
 </body>
 </html>
