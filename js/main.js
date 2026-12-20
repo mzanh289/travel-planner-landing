@@ -43,9 +43,6 @@ previewTabs.forEach((tab, index) => {
   });
 });
 
-const year = document.querySelector('#year');
-if (year) year.textContent = new Date().getFullYear();
-
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('js-reveal');
   const revealObserver = new IntersectionObserver((entries, observer) => {

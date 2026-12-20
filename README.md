@@ -10,7 +10,7 @@ The mobile project and its `DESIGN.md` were inspected before implementation. The
 
 Verified product capabilities presented here include itinerary creation and editing, day/activity planning, itinerary map views, discovery of community itineraries, saving itineraries, public profiles/following, and sharing. No unsupported budget feature or Android version requirement is claimed.
 
-The site uses the actual app icon, travel photography, and original route artwork. The App Preview section contains clearly identified illustrative HTML/CSS app mockups, not screenshots from the mobile app. The APK metadata shows `versionName 1.0.0`, `minSdk 24`, and `targetSdk 36`; verify compatibility on intended devices before making broader support claims.
+The site uses the actual app icon, travel photography, and original route artwork. The App Preview section contains clearly identified illustrative HTML/CSS app mockups, not screenshots from the mobile app. The footer credits Chau Võ Minh Danh and Nguyễn Huỳnh Tự, and links to the HCM-UTE team repository. The APK metadata shows `versionName 1.0.0`, `minSdk 24`, and `targetSdk 36`; verify compatibility on intended devices before making broader support claims.
 
 ## Repository structure
 
