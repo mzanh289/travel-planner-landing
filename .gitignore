@@ -1,5 +1,6 @@
-# APK binaries are uploaded to GitHub Releases, never committed here
+# Ignore APK binaries except the owner-provided Pages download asset
 *.apk
+!assets/downloads/travel-planner.apk
 release/
 
 # Local tooling / editor files
