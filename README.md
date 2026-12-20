@@ -4,6 +4,8 @@ An independent, static product site for the Travel Planner Android app. It uses 
 
 ## Product truth and visual system
 
+The visual identity follows the supplied `DESIGN.md` (Rausch coral, ink, neutral surfaces, and the documented Cereal/Circular-first font stack). The hero photograph is sourced from Unsplash (`photo-150053d7b586d89ba3ee`) and stored locally as `assets/images/travel-hero.jpg`; the illustration in the preview is explicitly labeled as conceptual, not a genuine app screenshot.
+
 The mobile project and its `DESIGN.md` were inspected before implementation. The page follows its white canvas, Rausch coral (`#ff385c`) primary accent and active coral (`#e00b41`), ink (`#222222`), body (`#3f3f3f`), muted text (`#6a6a6a`), hairlines (`#dddddd` / `#ebebeb`), and soft neutral (`#f7f7f7`) surfaces. Rounded controls use 8px, cards 14px, and a 4px-based spacing scale with 64px section rhythm. Airbnb Cereal/Circular font files were not supplied, so the page uses the documented Circular / platform sans-serif fallback stack. No external font download is required.
 
 Verified product capabilities presented here include itinerary creation and editing, day/activity planning, itinerary map views, discovery of community itineraries, saving itineraries, public profiles/following, and sharing. No unsupported budget feature or Android version requirement is claimed.
@@ -61,10 +63,10 @@ The source workspace contains `Travel_Planner/frontend/mobile/build/app/outputs/
 
 Before running it:
 
-1. Ensure GitHub-hosted Actions can read `Nguyenhuynhtu-47/Travel-planner-community`. This upstream repository was observed public with a `main` branch. If it becomes private, create a fine-grained PAT with **read-only Contents** access to that repository and add it to the landing repository's `android-release` environment as `MOBILE_SOURCE_TOKEN`.
+1. Ensure GitHub-hosted Actions can read `Nguyenhuynhtu-47/Travel-planner-community`. If it is private, create a fine-grained PAT with **read-only Contents** access to that repository and add it to the landing repository's `android-release` environment as `MOBILE_SOURCE_TOKEN`.
 2. Create the **`android-release`** environment under repository **Settings → Environments**. Require a trusted reviewer before jobs can access its secrets and restrict deployments to approved release tags/branches. Add environment secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Base64-encode the keystore locally without printing the value into logs or committing it. These are required by the app's existing Gradle signing guards; the workflow sets `TP_REQUIRE_RELEASE_SIGNING=true` so it will fail closed rather than publish a debug-signed release.
 3. Make sure the tag matches the version in the selected source ref. The inspected mobile source declares `1.0.0+1`, so the matching first tag is `v1.0.0` unless the app version is deliberately changed in its own source repository.
-4. In the landing repository, manually run **Actions → Publish Android APK release → Run workflow**, enter `v1.0.0` and source ref `main`; or push a matching `v1.0.0` tag to trigger it automatically. No release was created by this task.
+4. Resolve the mobile source commit to a reviewed, full 40-character commit SHA. For a manual run, enter `v1.0.0` and that SHA. For a tag-triggered run, set the landing repository variable `MOBILE_SOURCE_REF` to that reviewed SHA before pushing the tag. The workflow does not fall back to a moving branch. No release was created by this task.
 
 The workflow uses `GITHUB_TOKEN` with only `contents: write` for creating a release. The signing keystore is written only to runner temporary storage and removed even if the job fails. APK files are generated in CI and never committed to this repository.
 
@@ -81,13 +83,13 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Or run the workflow manually with the same tag and source ref. The tag-push path reads the mobile source's `main` branch. If the app source version differs, update the mobile source first and tag the exact matching `MAJOR.MINOR.PATCH` version.
+Or run the workflow manually with the same tag and a reviewed mobile commit SHA. A tag-push run requires the `MOBILE_SOURCE_REF` repository variable to contain a reviewed 40-character SHA. If the app source version differs, update the mobile source first and tag the exact matching `MAJOR.MINOR.PATCH` version.
 
 ## Configuration and troubleshooting
 
 - **No latest release:** publish one with an APK asset; until then, the card points to GitHub's releases page. A public API 404 was observed before the first release was created.
 - **Release has no APK:** attach/build a `.apk` asset; the dynamic page intentionally will not guess another asset.
-- **Source checkout fails:** confirm that the upstream mobile source repository is public, or set `MOBILE_SOURCE_TOKEN` to a read-only token for the private source repository.
+- **Source checkout fails:** confirm that the upstream mobile source repository is accessible, set `MOBILE_SOURCE_TOKEN` to a read-only token if it is private, and confirm the selected full SHA exists in that repository.
 - **Signing configuration fails:** configure all four `ANDROID_*` secrets on the `android-release` environment. The workflow intentionally does not publish an unsigned/debug-signed release.
 - **Tag mismatch:** tag `v1.2.3` is expected to correspond to the mobile source's `version: 1.2.3+...` and APK `versionName` `1.2.3`.
 - **Pages does not deploy:** confirm Pages source is set to GitHub Actions and inspect the `deploy.yml` run's permissions/environment.
@@ -98,4 +100,4 @@ Or run the workflow manually with the same tag and source ref. The tag-push path
 
 **Implemented:** responsive static page, mobile navigation, relative asset paths, API-driven latest-release card and graceful fallback, Pages deployment workflow, and signed APK build/release workflow.
 
-**Still required in GitHub:** enable Pages with GitHub Actions; create and protect the `android-release` environment; add its signing secrets (and the optional private-source token if needed); then run the first release. No remote push or release was performed here.
+**Still required in GitHub:** enable Pages with GitHub Actions; create and protect the `android-release` environment; add its signing secrets (and the optional private-source token if needed); set `MOBILE_SOURCE_REF` to a reviewed commit SHA for tag-triggered releases; then run the first release. No remote push or release was performed here.
